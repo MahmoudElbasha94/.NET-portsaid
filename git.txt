@@ -1,0 +1,178 @@
+what is version control systems
+why use a VCS (collaboration - history tracking - branching and merging - backup)
+types of version control systems (local - centralized - distributed)
+popular version control systems (Git - SVN - Mercurial)
+difference between git & github
+how Git works?
+
+
+install & configure git
+git configure --global user.name
+git configure --global user.email
+
+note: user and email are the same as GitHub account
+
+add ssh key to GitHub account
+
+for Linux:
+1- ssh-keygen -t ed25519 -C "your_email@example.com"  ->  for UEFI
+2- ssh-keygen -t rsa -b 4096 -C "your_email@example.com"   -> for legacy system
+3- cat /home/username/.ssh/id_rsa.pub  -> then copy and add it to GitHub
+
+for Windows:
+1- ssh-keygen -t ed25519 -C "your_email@example.com"  ->  for  UEFI
+2- ssh-keygen -t rsa -b 4096 -C "your_email@example.com"   -> for legacy systems
+3- clip < ~/.ssh/id_ed25519.pub  -> then add it to GitHub  ->  for 
+3- clip < ~/.ssh/id_rsa.pub  -> then add it to GitHub  -> for legacy system
+
+use basic linux commands with Git Bash
+
+git init & git status
+
+note: don't use git init inside a repo
+
+staging (tracking) changes: git add
+note: to un-stage a tracked file use "git rm --cached <filename>" or "git restore --staged <filename>"
+
+prepare files to push: git commit -m "your message"
+
+to see the commits history:
+git log
+git log --oneline
+
+to add new file to the latest commit => git commit --amend && git commit --amend --no-edit to allow no editing
+git reset --hard ORIG_HEAD  => to reset to the original state before a significant git operation
+
+to return to a specific commit => git reflog => detached head
+
+to change the default editor => git config --global core.editor "code --wait"
+
+what is <HEAD>
+what is detached HEAD
+
+git revert & git reset
+1- git reset Head~1  -> return the file to untracked file
+2- git reset --soft Head~1 == git reset <target-commit-hash>  -> return the file to staging area
+3- git reset --hard Head~1  -> delete the file from working tree
+
+git revert <hash_id>
+git revert creates a new commit for the revert and not deleting the previous commits
+
+note: you cannot rollback when you apply hard reset
+
+ignoring files: .gitignore
+
+****working with branches****
+what are branches
+
+the <master> branch (is <main> since 2020)
+
+
+git branch => to see all branches
+git branch [branch name] => to create a new branch
+git checkout [branch name] => change from current branch to another branch
+git switch [branch name] => change from current branch to another branch
+git checkout -b [new branch name] => change from current branch to another branch
+                                     and create a new branch if it doesn't exist
+git switch -c [new-branch name] => create a new branch and switch to it
+
+
+rename branch: git branch -m <new branch name>
+
+git stash
+git stash: to save uncommitted unstaged changes its like an internal memory
+git stash apply: to restore saved changes
+git stash list: to list all stashes
+to stash with a message use: git stash push -m "message"
+to apply one of the stashes to the project use: git stash pop <stash index>
+to remove one of the stashes from the project use: git stash drop <stash index>
+to clear entire stash use: git stash clear
+
+git reflog
+git reflog: allows us to store lost data
+git reflog has a limit for just last 30 days
+to use reflog: git reflog -> git reset --hard <commit hash_id>
+
+note: to restore deleted branch we must turn out to detached head mode and then create
+the branch again
+
+git merge
+1- fast-forward merge: master branch doesn't have any new commits
+
+note: use --squash flag with merge command
+
+2- non-fast-forward merge: there are 4 types (recursive - ours - octopus - subtree)
+
+note: you can use --no-ff to achieve recursive merge when master has any new commits
+
+rebase
+git rebase -i HEAD~1
+standard & interactive mode
+
+note: rebase creates a new commits  
+
+
+handling merge conflicts between branches
+
+
+delete branch from local repo: git branch -d | -D [branch name]
+-d: soft delete, it will prevent delete operation in case your deleted branch
+    has commits not merged to the master branch
+-D: it will delete local file even if it has commits not merged to master branch
+
+delete branch from remote repo: git push origin --delete [branch name]
+
+
+****working with github****
+
+to add a remote repo:
+git remote add origin https://github.com/MahmoudElbasha/<repo name>.git
+
+to push committed changes: git push origin <branch name> (you must have branch and make it public)
+
+note: we can use git push -u origin <branch name>  -> we will discuss the -u option later
+      for opening <upstream> between local and remote repo
+
+keep in mind if the branch is already existing the updates will be pushed to it but if
+the branch is not already existing the updates will be pushed and new branch will be added
+
+main & master
+
+cloning vs download(.zip)
+
+git pull
+
+git fetch && git merge (git rebase)
+git log main
+git log main..origin/main
+git diff main origin/main
+
+public & private repo
+
+collaborators & contributor
+
+README.md => use Dillinger.io  -> uses markdown language
+
+fork & pull request
+
+upstream branches
+git push --set-upstream origin <branch>    -> to set an upstream branch
+git branch --set-upstream-to=origin/main   -> change the upstream branch
+git branch --unset-upstream   -> remove the upstream branch
+
+****versions | releases****
+tags: to do releases for latest commits or any commits
+tags(releases) : without message | with message(annotated tag)
+
+git tag => display all tags
+git tag [tag version] => create new tag
+git push origin [tag name] => push to remote repo
+
+note: tags created on commits
+
+git tag -d [tag name] => to delete a tag from local repo
+git push origin -d [remote tag name] => delete a tag from remote repo
+
+git tag -a v0.1 [commit id] -m "first release" =>create annotated tag with a message
+
+github pages
